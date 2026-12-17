@@ -57,9 +57,10 @@ code { background: #eef0f6; padding: 0 .3em; border-radius: 4px; }
 }
 .brand { color: #fff; text-decoration: none; font-weight: 700; font-size: 1.15rem; display: flex; align-items: center; gap: .55rem; }
 .brand small { font-weight: 400; opacity: .7; font-size: .8rem; }
-.brand .tagline { position: relative; top: .14em; font-family: Georgia, "Palatino Linotype", "Times New Roman", serif; font-style: italic; font-size: .9rem; opacity: .8; transition: opacity .5s ease, transform .5s ease; }
-.brand .tagline.swap { opacity: 0; transform: translateY(-5px); }
-.flag { width: 26px; height: 18px; border-radius: 3px; background: linear-gradient(#000 0 33.3%, var(--red) 33.3% 66.6%, var(--gold) 66.6%); display: inline-block; }
+.brand-box { display: flex; align-items: center; gap: .55rem; min-width: 0; }
+.tagline { color: #fff; position: relative; top: .14em; font-family: Georgia, "Palatino Linotype", "Times New Roman", serif; font-style: italic; font-size: .9rem; opacity: .8; transition: opacity .5s ease, transform .5s ease; }
+.tagline.swap { opacity: 0; transform: translateY(-5px); }
+.flag { flex-shrink: 0; width: 26px; height: 18px; border-radius: 3px; background: linear-gradient(#000 0 33.3%, var(--red) 33.3% 66.6%, var(--gold) 66.6%); display: inline-block; }
 .topbar .widget { margin-left: auto; }
 .menu-toggle { display: none; background: none; border: 0; color: #fff; font-size: 1.4rem; cursor: pointer; padding: 0 .3rem; }
 
@@ -129,7 +130,7 @@ body { padding-left: var(--side-w); }
 #w-temp { font-variant-numeric: tabular-nums; }
 #w-city { opacity: .95; font-weight: 600; }
 #w-desc::before { content: "· "; }
-@media (prefers-reduced-motion: reduce) { .w-weather, .unlock-panel, .brand .tagline { transition: none; } .unl-fx { animation-duration: .01s; } }
+@media (prefers-reduced-motion: reduce) { .w-weather, .unlock-panel, .tagline { transition: none; } .unl-fx { animation-duration: .01s; } }
 
 main { max-width: 980px; margin: 0 auto; padding: 1.2rem 1.1rem 4rem; overflow-wrap: break-word; }
 main, .topbar { padding-left: max(1.1rem, env(safe-area-inset-left)); padding-right: max(1.1rem, env(safe-area-inset-right)); }
@@ -441,12 +442,13 @@ label { margin-right: 1rem; }
   .level-code.big { min-width: 64px; height: 64px; font-size: 1.2rem; }
   .match-row { grid-template-columns: 1fr; }
   .menu-toggle { display: block; }
-  .widget { gap: .6rem; font-size: .8rem; }
+  .widget { display: none; }
+  .brand-box { flex: 1; justify-content: space-between; }
+  .tagline { top: 0; max-width: 52%; margin-left: auto; text-align: right; font-size: .78rem; line-height: 1.15; white-space: normal; }
   .w-time { padding-left: .6rem; }
   .w-weather { min-width: 0; }
   .w-desc, #w-desc, #w-date { display: none; }
   .exam-bar { top: calc(var(--topbar-h) + 4px); padding: .5rem .75rem; }
-  .brand small { display: none; }
   .blk, .ex, .lesson-head, .howto, .links { padding: .85rem .9rem; }
   .test-box { flex-direction: column; align-items: stretch; text-align: center; }
   .step-actions { flex-wrap: wrap; }
