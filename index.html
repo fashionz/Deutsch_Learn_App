@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deutsch Lernen App</title>
+  <meta name="description" content="Aprende alemán de A1 a B2 con gramática, ejercicios autocorregidos y simulacros de examen.">
+  <meta name="theme-color" content="#111827">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇩🇪</text></svg>">
+  <link rel="stylesheet" href="css/styles.css?v=20261218c">
+  <script>try { if (localStorage.getItem("deutsch-lernen-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}</script>
+</head>
+<body>
+  <header class="topbar">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú">☰</button>
+    <a class="brand" href="#/"><span class="flag"></span>Deutsch Learn <small class="tagline" id="tagline">Aprende alemán de una manera sencilla</small></a>
+    <div class="widget" id="widget" title="Tiempo en Múnich y hora local">
+      <div class="w-weather" id="w-weather"><span id="w-icon">⏳</span> <b id="w-temp">--</b> <small id="w-city">Múnich</small><small id="w-desc"></small></div>
+      <div class="w-time"><b id="w-clock">--:--</b> <small id="w-date"></small></div>
+    </div>
+  </header>
+  <nav class="sidenav" id="sidenav">
+    <a href="#/" data-nav="home">🏠 Inicio</a>
+    <a href="#/grammar" data-nav="grammar">📘 Gramática</a>
+    <a href="#/vocab" data-nav="vocab">🔤 Vocabulario</a>
+    <a href="#/exams" data-nav="exams">🎓 Exámenes</a>
+    <a href="#/errors" data-nav="errors">❗ Mis errores <span id="err-count" class="badge" hidden>0</span></a>
+    <a href="#/settings" data-nav="settings">⚙️ Ajustes</a>
+    <button type="button" id="theme-toggle" class="side-switch" role="switch" aria-checked="false"><span>🌙 Modo oscuro</span><i class="knob"></i></button>
+    <div class="unlock" id="unlock">
+      <div class="unlock-panel" id="unlock-panel" role="group" aria-label="Modo Desbloqueo"></div>
+      <button type="button" id="unlock-toggle" class="side-switch" aria-expanded="false" aria-haspopup="true" aria-controls="unlock-panel">
+              <span>🔓 Modo Desbloqueo</span><span class="end"><b id="unlock-count" class="badge" hidden>0</b><i class="caret">▾</i></span></button>
+    </div>
+    <p class="side-copy">© 2026 Rob Álvarez Soft. Dev. Todos los derechos reservados.</p>
+  </nav>
+  <main id="app"><p class="loading">Cargando…</p></main>
+  <div id="toast" class="toast" hidden></div>
+
+  <!-- Contenido del curso -->
+  <script src="data/a1-1.js?v=20261218c"></script>
+  <script src="data/a1-2.js?v=20261218c"></script>
+  <script src="data/a2-1.js?v=20261218c"></script>
+  <script src="data/a2-2.js?v=20261218c"></script>
+  <script src="data/b1-1.js?v=20261218c"></script>
+  <script src="data/b1-2.js?v=20261218c"></script>
+  <script src="data/b2-1.js?v=20261218c"></script>
+  <script src="data/b2-2.js?v=20261218c"></script>
+  <script src="data/exams.js?v=20261218c"></script>
+  <script src="data/exams-a.js?v=20261218c"></script>
+  <script src="data/exams-b1.js?v=20261218c"></script>
+  <script src="data/exams-b2.js?v=20261218c"></script>
+  <!-- Motor de la aplicación -->
+  <script src="js/app.js?v=20261218c"></script>
+</body>
+</html>
